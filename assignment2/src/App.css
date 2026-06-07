@@ -1,0 +1,437 @@
+.counter-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100svh;
+  justify-content: center;
+}
+
+/* Header section styles */
+.counter-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.app-badge {
+  display: inline-block;
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  padding: 4px 12px;
+  border-radius: 9999px;
+  margin-bottom: 12px;
+}
+
+.app-title {
+  font-size: 38px;
+  font-weight: 800;
+  margin: 0 0 10px 0;
+  background: linear-gradient(135deg, var(--accent) 0%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -1px;
+  padding-bottom: 4px;
+}
+
+.app-subtitle {
+  font-size: 14px;
+  color: var(--text);
+  max-width: 460px;
+  margin: 0 auto;
+  line-height: 1.4;
+}
+
+/* Counter Card Styling */
+.counter-card-wrapper {
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+.counter-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04), 
+              0 1px 3px rgba(0, 0, 0, 0.02);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Glow effect linked to milestone state */
+.counter-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: var(--accent-glow, var(--accent));
+  transition: background 0.5s ease;
+}
+
+/* Top bar indicators inside the card */
+.card-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.milestone-badge {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 8px;
+  transition: all 0.5s ease;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.math-badges {
+  display: flex;
+  gap: 6px;
+}
+
+.math-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 6px;
+  text-transform: uppercase;
+}
+
+.math-badge.even {
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+}
+
+.math-badge.odd {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+}
+
+.math-badge.prime {
+  background: rgba(139, 92, 246, 0.1);
+  color: #8b5cf6;
+  animation: pulse 2s infinite;
+}
+
+/* Counter Display Number */
+.counter-display {
+  padding: 10px 0;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.count-number {
+  font-size: 96px;
+  font-weight: 800;
+  font-family: var(--mono);
+  color: var(--text-h);
+  line-height: 1;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: inline-block;
+}
+
+/* Bonus Target Badge */
+.bonus-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--code-bg);
+  padding: 8px 16px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  border: 1px solid var(--border);
+}
+
+.bonus-label {
+  font-size: 13px;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.bonus-value {
+  font-size: 14px;
+  color: var(--text-h);
+  font-weight: 700;
+  font-family: var(--mono);
+}
+
+/* Step Size Selection Pill */
+.step-controller {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--code-bg);
+  padding: 10px 16px;
+  border-radius: 16px;
+  margin-bottom: 24px;
+  border: 1px solid var(--border);
+}
+
+.step-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.step-buttons {
+  display: flex;
+  gap: 4px;
+}
+
+.step-btn {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-h);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.step-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.step-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 2px 4px rgba(170, 59, 255, 0.2);
+}
+
+/* Main control buttons (Increment, Decrement) */
+.control-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.control-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 20px;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 14px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  color: #fff;
+  box-sizing: border-box;
+}
+
+.control-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.increment-btn {
+  background: linear-gradient(135deg, var(--accent) 0%, #8b5cf6 100%);
+  box-shadow: 0 4px 12px rgba(170, 59, 255, 0.25);
+}
+
+.increment-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(170, 59, 255, 0.4);
+}
+
+.increment-btn:active {
+  transform: translateY(1px);
+}
+
+.decrement-btn {
+  background: #f4f3ec;
+  color: #08060d;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+.decrement-btn:hover:not(:disabled) {
+  background: #e5e4e7;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
+}
+
+.decrement-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.decrement-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background: #f4f3ec;
+  color: #6b6375;
+}
+
+/* Reset button styling */
+.reset-container {
+  display: flex;
+  justify-content: center;
+}
+
+.reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.reset-btn svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.4s ease;
+}
+
+.reset-btn:hover:not(:disabled) {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.05);
+}
+
+.reset-btn:hover:not(:disabled) svg {
+  transform: rotate(-180deg);
+}
+
+.reset-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* History Activity Log Layout */
+.history-section {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.history-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 16px 0;
+  color: var(--text-h);
+  text-align: left;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: var(--code-bg);
+  border-radius: 10px;
+  font-size: 13px;
+  border-left: 3px solid var(--accent);
+}
+
+.log-time {
+  color: var(--text);
+  font-size: 11px;
+  font-family: var(--mono);
+}
+
+.log-action {
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.log-transition {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+}
+
+.val-from {
+  color: var(--text);
+  text-decoration: line-through;
+}
+
+.val-to {
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+.arrow-icon {
+  width: 12px;
+  height: 12px;
+  color: var(--text);
+}
+
+.counter-footer {
+  margin-top: 40px;
+  font-size: 11px;
+  color: var(--text);
+  opacity: 0.6;
+}
+
+/* Keyframes */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+/* Responsive constraints */
+@media (max-width: 480px) {
+  .counter-container {
+    padding: 20px 12px;
+  }
+  
+  .counter-card {
+    padding: 20px;
+  }
+  
+  .count-number {
+    font-size: 72px;
+  }
+  
+  .control-buttons {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}

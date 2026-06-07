@@ -1,0 +1,32 @@
+.clock-container {
+  max-width: 450px;
+  margin: 100px auto;
+  padding: 20px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.clock-container h2 {
+  font-size: 28px;
+  margin-top: 0;
+  margin-bottom: 24px;
+  color: var(--text-h);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.clock-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: var(--shadow);
+}
+
+.time-display {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent);
+  font-family: var(--mono);
+  margin: 0;
+}

@@ -1,0 +1,86 @@
+.users-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+.users-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.users-header h2 {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text-h);
+  margin: 0;
+}
+
+.loading-text {
+  text-align: center;
+  font-size: 16px;
+  color: var(--text);
+  font-style: italic;
+  margin-top: 40px;
+}
+
+.error-text {
+  text-align: center;
+  font-size: 16px;
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 40px;
+}
+
+.users-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.user-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  text-align: left;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+.user-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.05);
+}
+
+.user-name {
+  font-size: 20px;
+  margin: 0 0 16px 0;
+  color: var(--text-h);
+  font-weight: 700;
+  border-bottom: 2px solid var(--accent-bg);
+  padding-bottom: 8px;
+}
+
+.user-info p {
+  margin: 8px 0;
+  font-size: 14px;
+  color: var(--text-h);
+  word-break: break-all;
+}
+
+.user-info strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .users-grid {
+    grid-template-columns: 1fr;
+  }
+}

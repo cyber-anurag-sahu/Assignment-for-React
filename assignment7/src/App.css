@@ -1,0 +1,32 @@
+.weather-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+.weather-dashboard-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.weather-dashboard-header h1 {
+  margin: 0 0 8px 0;
+  color: var(--text-h);
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.weather-dashboard-header p {
+  color: var(--text);
+  margin: 0;
+  font-size: 15px;
+}
+
+.weather-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
